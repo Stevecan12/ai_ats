@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+
+.inputForm {
+    @apply p-3 border mx-3 flex justify-center items-center ;
+}
+

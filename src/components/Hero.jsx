@@ -1,30 +1,51 @@
-import React from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext"
+import { Suspense } from "react";
 
 const Hero = () => {
-  let count = "five";
-  let link = "https://mywebsite.com/blog/what-is-ai";
+  const [count, setCount] = useState(0);
+  const [message, setMessage] = useState("");
 
-  const students = ["Michael", "Steve", "Mary", "Susan"];
+  const {theme, toggleTheme} = useContext(ThemeContext)
+
+  useEffect(() => {
+    // Simulate fetching new data based on count
+    const fetchMessage = () => {
+      return `You have ${count * 1000} dollars in your account! 💰`;
+    };
+
+    setMessage(fetchMessage());
+  }, [count]); // This effect runs every time 'count' changes
 
   return (
-    <div>
-      <a href={link}>Go to Google</a>
+   <Suspense fallback={<Loading/>}>
+     <div style={{ 
+      background: theme === "light" ? "#fff" : "#333", 
+      color: theme === "light" ? "#000" : "#fff",
+      padding: "20px"
+    }}>
+      <p>Current count: {count}</p>
 
-      <Child count={count} slug={link} />
+      <button className="bg-green-300 p-3 m-8" onClick={() => setCount(count + 1)}>
+        Increase Count
+      </button>
 
-      {students.map((student, index) => (
-        <p key={student}>{student === "Susan" ? "Mary Ate my Rice" : student}</p>
-      ))}
+      <p>{message}</p>
+
+
+
+      <p>The current theme is: {theme}</p>
+      <button onClick={toggleTheme}>
+        Toggle Theme
+      </button>
     </div>
+   </Suspense>
   );
 };
 
 export default Hero;
 
-const Child = ({ count, slug }) => {
-  return (
-    <div>
-      <p>Hello, I can count up to {count} </p>
-    </div>
-  );
-};
+
+const Loading = () => {
+  uibefuebebgeuobgedcdhdch
+}

@@ -3,15 +3,15 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Testimonials from "./components/Testimonials";
 
+
+
 const App = () => {
   return (
-    <div>
-      ugg8gv8dgv8dvd8d
-      <Hero />
+
+      <div><Hero />
       <About />
-      <Testimonials />
-      uiogecgcdcfdc7fducfdc
-    </div>
+      <Testimonials /></div>
+   
   );
 };
 

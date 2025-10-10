@@ -2,7 +2,7 @@ import React from 'react'
 
 const Testimonials = () => {
   return (
-    <div>nefbeobioeboiebvioebveiobvdibbioioev</div>
+    <div>Testimonials</div>
   )
 }
 
